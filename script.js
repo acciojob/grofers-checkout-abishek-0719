@@ -3,28 +3,35 @@ getSumBtn.append("Get Total Price");
 document.body.appendChild(getSumBtn);
 
 const getSum = () => {
-//Add your code here
-	const pricecell = document.querySelectorAll(".price");
-	let total =0;
 
-	pricecell.forEach(cell =>{
-		total+=Number(cell.textcontent);
-	});
+    // Use Element.querySelectorAll() → get all prices
+    const priceList = document.querySelectorAll(".prices");
 
-	 const table = document.querySelector("table");
-    const newRow = document.createElement("tr");
-    const newCell = document.createElement("td");
+    let total = 0;
 
-	  newCell.colSpan = 2;
+    // Add all prices
+    priceList.forEach(price => {
+        total += Number(price.textContent);
+    });
 
-    // Set total text
-    newCell.textContent = "Total Price: " + total;
+    // Create a new row
+    const row = document.createElement("tr");
 
-    // Append to row and table
-    newRow.appendChild(newCell);
-    table.appendChild(newRow);
-  
+    // Create a single cell
+    const cell = document.createElement("td");
+
+    // Make the cell span across 2 columns
+    cell.colSpan = 2;
+
+    // Add text
+    cell.textContent = "Total Price: " + total;
+
+    // Append cell into row
+    row.appendChild(cell);
+
+    // Append row to table
+    const table = document.querySelector("table");
+    table.appendChild(row);
 };
 
 getSumBtn.addEventListener("click", getSum);
-
